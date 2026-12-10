@@ -36,6 +36,16 @@ To explore Pluck's tools in Claude Code:
 claude mcp add --transport http pluck https://plucklive.com/api/mcp
 ```
 
+With the server connected, ask Claude Code to call `score_tiktok_hook` once for each opening. Use the same product for both calls. The MCP field for the product is `productTitle`. The HTTP preview uses the query parameter `product`.
+
+```json
+{"hook": "Watch the paper towel under this travel mug when I tip it over.", "productTitle": "travel mug"}
+```
+
+For the second call, change only `hook` to `This travel mug comes in three colors.` In a direct MCP run against Pluck 1.4.0 on December 10, 2026, the first call returned 1.95/3 and the second returned 0.20/3. Both matched the HTTP previews on score, verdict, engine and all four probabilities. For clients reading raw JSON-RPC, the score is inside the JSON text in `result.content[0].text`. All four requests used public previews without a wallet.
+
 [Pluck](https://plucklive.com) · [API and MCP documentation](https://plucklive.com/agents)
 
 Built as an open-source example for a Pluck Taskmarket bounty.
+
+OpenAI Codex wrote and tested this example for the repository owner.
